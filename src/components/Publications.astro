@@ -1,0 +1,80 @@
+---
+import { siteConfig } from "../config";
+---
+
+<section id="publications" class="content-section" aria-labelledby="publications-heading">
+  <header>
+    <h2 id="publications-heading"><a href="#publications">Publications</a></h2>
+    <small>* equal contribution</small>
+  </header>
+  {siteConfig.publications.map(({ id, title, authors, image, description, links, venue, year, reviewStats }) => (
+    <article id={id}>
+      {image ? (
+        <a class="figure" href={image.src} aria-label={`View full figure for ${title}`}>
+          <img src={image.src} alt={image.alt} />
+        </a>
+      ) : (
+        <p class="venue">{venue} {year}</p>
+      )}
+      <div>
+        <h3>{title}</h3>
+        <p class="authors">
+          {authors?.map((author, index) => (
+            <>{index > 0 && ", "}{author.replace(/\*$/, "") === siteConfig.name ? <strong>{author}</strong> : author}</>
+          ))}
+        </p>
+        <p>{description}</p>
+        <div class="resources">
+          {image && <span>{venue} {year}</span>}
+          {links?.map(({ label, url }) => <a href={url}>{label} ↗</a>)}
+        </div>
+        {reviewStats && <p class="review-stats">{reviewStats}</p>}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  header, .resources {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
+  }
+  header {
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  h2 { margin: 0; }
+  small, .authors { color: #59625e; }
+  article {
+    display: grid;
+    grid-template-columns: minmax(118px, 22%) 1fr;
+    gap: 20px;
+    font-size: 15px;
+  }
+  article + article {
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+    margin-top: 26px;
+  }
+  .figure { align-self: start; cursor: zoom-in; }
+  .figure img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: white;
+  }
+  .authors, .resources, .review-stats { font-size: 13px; }
+  strong, .venue { color: var(--accent-color); }
+  .venue { font-size: 14px; font-weight: 700; }
+  .resources span { color: #895624; }
+  .resources a { font-weight: 600; }
+  p { margin-top: 9px; }
+  .resources { margin-top: 10px; }
+  .venue { margin: 0; }
+  @media (max-width: 610px) {
+    article { grid-template-columns: 1fr; gap: 12px; }
+    .figure { width: 160px; }
+  }
+</style>

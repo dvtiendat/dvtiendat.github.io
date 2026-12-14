@@ -1,8 +1,8 @@
 ---
+import About from "../components/About.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Projects from "../components/Projects.astro";
+import Publications from "../components/Publications.astro";
 import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
 import Footer from "../components/Footer.astro";
@@ -20,20 +20,23 @@ import "../styles/global.css";
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <title>Dat Dao Vu Tien</title>
   </head>
-  <body>
-    <Header />
-    <section>
+  <body style={`--accent-color: ${siteConfig.accentColor}`}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main id="main" class="page-width">
       <Hero />
-      <About />
-      <Projects />
-      <Experience />
-      <Education />
-    </section>
-    <Footer />
+      <div class="reading-column">
+        <Header />
+        <About />
+        <Publications />
+        <Experience />
+        <Education />
+        <Footer />
+      </div>
+    </main>
   </body>
 </html>
