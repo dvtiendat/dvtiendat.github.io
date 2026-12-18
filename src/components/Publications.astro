@@ -7,7 +7,7 @@ import { siteConfig } from "../config";
     <h2 id="publications-heading"><a href="#publications">Publications</a></h2>
     <small>* equal contribution</small>
   </header>
-  {siteConfig.publications.map(({ id, title, authors, image, description, links, venue, year, reviewStats }) => (
+  {siteConfig.publications.map(({ id, title, authors, image, description, links, venue, year }) => (
     <article id={id}>
       {image ? (
         <a class="figure" href={image.src} aria-label={`View full figure for ${title}`}>
@@ -28,7 +28,6 @@ import { siteConfig } from "../config";
           {image && <span>{venue} {year}</span>}
           {links?.map(({ label, url }) => <a href={url}>{label} ↗</a>)}
         </div>
-        {reviewStats && <p class="review-stats">{reviewStats}</p>}
       </div>
     </article>
   ))}
@@ -65,7 +64,7 @@ import { siteConfig } from "../config";
     object-fit: contain;
     background: white;
   }
-  .authors, .resources, .review-stats { font-size: 13px; }
+  .authors, .resources { font-size: 13px; }
   strong, .venue { color: var(--accent-color); }
   .venue { font-size: 14px; font-weight: 700; }
   .resources span { color: #895624; }

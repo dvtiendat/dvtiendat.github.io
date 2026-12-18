@@ -1,0 +1,68 @@
+---
+import { siteConfig } from "../config";
+
+const formatDate = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+{siteConfig.news.length > 0 && (
+  <section id="news" class="content-section" aria-labelledby="news-heading">
+    <h2 id="news-heading"><a href="#news">News</a></h2>
+    <div class="news-scroll" tabindex="0" role="group" aria-labelledby="news-heading">
+      <table aria-labelledby="news-heading">
+        <tbody>
+          {siteConfig.news.map(({ date, icon, prefix, label, href, detail }) => (
+            <tr>
+              <th scope="row">
+                <span aria-hidden="true">{icon}</span>
+                <time datetime={date}>{formatDate.format(new Date(date))}</time>
+              </th>
+              <td>{prefix && prefix + " "}<a href={href}>{label}</a>{" " + detail}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+)}
+
+<style>
+  h2 { margin-bottom: 12px; }
+  .news-scroll {
+    max-height: min(16rem, 50svh);
+    overflow-y: auto;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) var(--line);
+  }
+  .news-scroll:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+  }
+  th span { margin-right: 8px; font-size: 16px; }
+  table { width: 100%; }
+  tr + tr { border-top: 1px solid var(--line); }
+  th, td {
+    vertical-align: baseline;
+    padding-block: 12px;
+    text-align: left;
+  }
+  th {
+    width: 22%;
+    padding-right: 18px;
+    white-space: nowrap;
+    font-size: 13px;
+    font-weight: 500;
+    color: #54655c;
+    font-variant-numeric: tabular-nums;
+  }
+  td a { font-weight: 600; }
+  @media (max-width: 520px) {
+    tr { display: grid; gap: 2px; padding-block: 12px; }
+    th, td { width: auto; padding: 0; }
+  }
+</style>

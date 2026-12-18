@@ -6,7 +6,6 @@ type Publication = {
   authors?: string[];
   venue?: string;
   year?: number;
-  reviewStats?: string;
   links?: { label: string; url: string }[];
 };
 
@@ -15,8 +14,8 @@ const publications: Publication[] = [
     id: "contra-kd",
     title: "CONTRA-KD: Continuous Trajectory Alignment for Knowledge Distillation",
     authors: ["Dat Dao*", "Bach Phan*", "Linh Ngo Van", "Duc Anh Nguyen", "Thanh Hong Nguyen"],
-    venue: "Under review at ICLR 2027",
-    reviewStats: "Average rating: 3.0 · Estimated top 3.7%–14.9%",
+    venue: "Accepted at ICLR",
+    year: 2027,
     image: {
       src: "/contra-flow.png",
       alt: "Intermediate trajectories guide student representations toward the teacher trajectory.",
@@ -71,6 +70,61 @@ export const siteConfig = {
     linkedin: "https://linkedin.com/in/dvtiendatwork",
     github: "https://github.com/dvtiendat",
   },
+  news: [
+    {
+      date: "2026-12-16",
+      icon: "🎉",
+      label: "CONTRA-KD",
+      href: "#contra-kd",
+      detail: "was accepted at ICLR 2027!",
+    },
+    {
+      date: "2026-11-13",
+      icon: "📄",
+      label: "Our survey on language model distillation",
+      href: "#lm-survey",
+      detail: "is out as a preprint!",
+    },
+    {
+      date: "2026-10-27",
+      icon: "🛠️",
+      prefix: "Created",
+      label: "LM-KD",
+      href: "https://github.com/phongdq25/LM-KD",
+      detail: "— a toolkit for language model distillation.",
+    },
+    {
+      date: "2026-09-27",
+      icon: "🎓",
+      prefix: "Officially graduated from",
+      label: "Hanoi University of Science and Technology (HUST)",
+      href: "#education",
+      detail: "with a B.S. in Data Science and Artificial Intelligence!",
+    },
+    {
+      date: "2026-08-21",
+      icon: "🎉",
+      label: "Our survey of vision-language model distillation",
+      href: "#vlm-survey",
+      detail: "was accepted to Findings of EMNLP 2026!",
+    },
+    {
+      date: "2026-08-01",
+      icon: "🔬",
+      prefix: "Joined",
+      label: "VinUniversity’s Center for AI Research (CAIR)",
+      href: "#experience",
+      detail: "as an AI Researcher!",
+    },
+    {
+      date: "2026-03-17",
+      icon: "📚",
+      prefix: "Created",
+      label: "Awesome Knowledge Distillation of VLMs",
+      href: "https://github.com/HoangTran223/Awesome-Knowledge-Distillation-of-VLMs",
+      detail: "— a collection of papers and resources for our survey.",
+    },
+  ],
   publications,
   ongoingResearch: [
     {
@@ -104,6 +158,7 @@ export const siteConfig = {
     {
       company: "Center for AI Research, VinUniversity",
       title: "AI Researcher",
+      dateRange: "Aug 2026 – Present",
       advisors: [
         { name: "Prof. Ngoc-Thanh Dinh", url: "https://scholar.google.com/citations?user=Gn4f1boAAAAJ" },
       ],

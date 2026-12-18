@@ -11,6 +11,7 @@ const sections = [
   <nav aria-label="Main navigation">
     <ul class="nav-links">
       <li><a href="#about">about</a></li>
+      {siteConfig.news.length > 0 && <li><a href="#news">news</a></li>}
       <li><a href="#publications">publications</a></li>
       {sections.filter((section) => section.show).map((section) => (
         <li><a href={`#${section.id}`}>{section.label}</a></li>
